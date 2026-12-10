@@ -2,6 +2,16 @@
 
 **An AI-assisted personal tax and finance companion for Indian salaried taxpayers.**
 
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![Tests](https://img.shields.io/badge/backend%20tests-613-brightgreen)
+
+<!-- Screenshot: add a capture of the dashboard here, e.g. ![MoneyMitra dashboard](docs/dashboard.png) -->
+
 MoneyMitra brings a salaried user's tax information, documents, tax calculations,
 tax-saving advice and ITR preparation into one workspace, so they can understand
 and manage their taxes throughout the year instead of only thinking about them
@@ -27,7 +37,7 @@ at filing time.
 14. [Configuration](#14-configuration)
 15. [Testing and quality](#15-testing-and-quality)
 16. [Known limitations and next steps](#16-known-limitations-and-next-steps)
-17. [Presentation guide](#17-presentation-guide)
+17. [Team](#17-team)
 
 ---
 
@@ -890,81 +900,14 @@ type-checking, linting and the production build.
 
 ---
 
-## 17. Presentation guide
+## 17. Team
 
-A ready-to-adapt kit for the slide deck and the demo.
+MoneyMitra was built by a team of four. The commit history keeps each person's
+work under their own name.
 
-### One-line pitch
-
-> MoneyMitra helps salaried Indians understand and manage their taxes all year,
-> not just at filing time: upload documents once, see real tax numbers, get
-> advice that explains itself, and prepare the return.
-
-### Suggested slide outline
-
-| # | Slide | Key message |
-|---|---|---|
-| 1 | Title | MoneyMitra: your tax and finance companion |
-| 2 | The problem | Tax information is scattered; decisions come too late |
-| 3 | The solution | One workspace: upload, understand, compare, act, file |
-| 4 | How it works | The five-step flow (use the flowchart in section 3) |
-| 5 | Product tour (1/3) | Dashboard that never invents numbers; progressive empty states |
-| 6 | Product tour (2/3) | Documents with automatic extraction feeding the ITR draft and Level 3 advice |
-| 7 | Product tour (3/3) | Tax comparison with plain-language explanation |
-| 8 | Year-round value | Tax planning: headroom and monthly targets; recommendations with reasons; My Journey's visual timeline over your goals and activity |
-| 9 | Filing | Four-step flow; the right form (ITR-1/2/3) chosen from your documents; official JSON and PDF export; optional paid plan upgrade (Assisted automation, or Premium with a CA call) |
-| 10 | Architecture | Diagram from section 5; API-first modular monolith |
-| 11 | Trust and security | Rotating sessions, sign-in lockout and rate limits, encrypted PAN and sensitive ITR fields, local OCR, user-scoped data |
-| 12 | Responsible AI | Deterministic maths; AI only for explanation, with fallbacks |
-| 13 | Quality | 613 backend tests; typed, linted, built frontend |
-| 14 | Limitations and roadmap | Honest scope and next steps (section 16) |
-| 15 | Demo / Q&A | Live walkthrough |
-
-### Five-minute demo script
-
-1. **Landing page** (30s): the product story and the product mockup.
-2. **Sign up** (30s): note that only identity is collected; show the separate
-   onboarding step and **Skip for now**.
-3. **Empty dashboard** (45s): point out "Not available yet" cards and that no
-   figures are invented; each card says what to add.
-4. **Upload a Form 16** (60s): the document is read and the ITR draft is filled;
-   return to the dashboard to see income and tax appear, and activity update.
-5. **Tax comparison** (60s): enter income and deductions, show both regimes,
-   the recommended one, the deduction checklist and the AI explanation.
-6. **Tax planning and recommendations** (45s): remaining headroom, monthly
-   targets, and recommendations that show their reason and basis.
-7. **ITR filing** (30s): the "Your ITR form" card, the four steps and the JSON/PDF export.
-
-Tip: seed a demo user ahead of time with a Form 16 so the live upload is a
-backup, and keep `OPENAI_API_KEY` set so the explanation and chat work on stage.
-
-### Likely questions
-
-- **Does it file my return?** No. It prepares an ITR-1, ITR-2 or ITR-3 and exports
-  the official JSON for upload at incometax.gov.in; direct filing needs ERI
-  registration.
-- **Is the tax calculation AI-generated?** No. It is deterministic and versioned;
-  AI only explains results.
-- **What if the AI is down?** The product keeps working; explanations fall back
-  to a deterministic template.
-- **How do you handle sensitive data?** Hashed passwords, rotating sessions,
-  sign-in lockout and rate limiting, encrypted PAN (shown only masked) and
-  encrypted Aadhaar, mobile, bank and PRAN fields in ITR drafts, local OCR so
-  documents never leave the server, and per-user data scoping. Encrypting the
-  rest of the ITR draft is the next hardening step.
-- **How do you keep tax rules current?** Rules are versioned data per tax year
-  and assessment year; adding a year is a new rules entry.
-- **Why trust the recommendations?** Each one states its reason and what data it
-  is based on, and nothing personalised appears without the data to justify it.
-- **What is not finished?** Only ITR-1, ITR-2 and ITR-3 are supported; cases
-  needing other schedules are shown as blockers, never guessed at. The paid
-  plan upgrade records a request but doesn't take payment or technically gate
-  features yet.
-
-### Key numbers to quote
-
-- 16 live features end to end
-- 2 supported tax years (FY 2025-26, FY 2026-27); 3 ITR forms (ITR-1, ITR-2, ITR-3, AY 2026-27)
-- 10 document categories; 6 document types read automatically (Form 16, AIS, Form 26AS, payslips, broker statements, PAN)
-- 4-step ITR flow; 5 life-stage recommendations per stage across 3 levels; 4 deduction sections planned
-- 613 automated backend tests
+| Member | Main areas |
+|---|---|
+| **Srija Chittaluru** | Project scaffold and stack, Docker setup, landing page, dashboard, authentication, tax comparison, Goals Planner and milestones, life-stage recommendation levels, FD recommendations |
+| **Swarna Naga Sri Geethanjali** | ITR filing (ITR-1/2/3) with document auto-fill, upload guardrails and OCR, mutual fund / RD / ETF recommendations |
+| **Sakshi Borage** | My Journey and onboarding, pricing plans, login/signup redesign, FD/RD rate charts |
+| **Almas Shaikh** | Life-stage wealth guidance, Level 3 document analysis, dashboard document figures |

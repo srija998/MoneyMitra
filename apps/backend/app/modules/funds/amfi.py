@@ -16,7 +16,7 @@ import httpx
 
 LATEST_URL = "https://portal.amfiindia.com/spages/NAVAll.txt"
 HISTORY_URL = "https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx"
-_HEADERS = {"User-Agent": "MoneyMitra/1.0 (+https://github.com/Srija-Chittaluru/MoneyMitra)"}
+_HEADERS = {"User-Agent": "MoneyMitra/1.0 (+https://github.com/srija998/moneymitra)"}
 
 
 @dataclass(frozen=True)
